@@ -24,7 +24,7 @@ const response=await API.post("/api/users/register",data);
     }
         }
         catch(error){
-            console.log(error)
+            console.log(error.response.data)
         }
    }
     return ( 
