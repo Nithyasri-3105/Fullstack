@@ -13,6 +13,7 @@ import Register from "./pages/register";
 import Admin from "./pages/Admin/adminlayout";
 import Adminsettings from "./pages/Admin/settings";
 import Userdetails from "./pages/Admin/userdetails";
+import Admindashboard from "./pages/Admin/dashboard";
 
 
 
@@ -45,7 +46,7 @@ function App() {
     <Route path="/settings" element={<Settings/>}></Route>
     <Route path="/register" element={<Register/>}></Route>
     <Route path="/admin" element={<Admin/>}>
-       <Route path="dashboard" element={<Dashboard/>}></Route>
+       <Route path="dashboard" element={<Admindashboard/>}></Route>
        <Route path="adminsettings" element={<Adminsettings/>}></Route>
        <Route path="userdetails" element={<Userdetails/>}></Route>
 
