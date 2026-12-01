@@ -37,7 +37,7 @@ function App() {
    <Routes>
     <Route path="/projects" element={<Projects/>}></Route>
     <Route path="/tasks" element={<Tasks/>}></Route>
-    <Route path="/login" element={<Login/>}></Route>
+    <Route path="/" element={<Login/>}></Route>
     <Route path="/calendar" element={<Calendar/>}/>
     <Route path="/clients" element={<Clients/>}></Route>
     <Route path="/team" element={<Team/>}></Route>

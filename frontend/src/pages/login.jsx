@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate,useLocation } from "react-router-dom";
+import API from "../components/api";
 
 
 
@@ -9,8 +10,8 @@ function Login() {
   //const [password, setPassword] = useState("");
   const location=useLocation();
     const[logindata,setLogindata]=useState({
-      username:'',
-      password:''
+      email:"",
+      password:""
     })
     const navigate=useNavigate();
 
@@ -25,23 +26,20 @@ function Login() {
       [e.target.name]:e.target.value
     });
   }
-
-  const handleSubmit = (e) => {e.preventDefault();
-    const registerdata=location.state;
-    if(logindata.username===registerdata.name && logindata.password===registerdata.password){
-    
-    console.log("Login success");
-    navigate("/dashboard",{
-      state:logindata
-    })
-    }else{
-      console.log("if not success");
+ const handleSubmit = async(e)=>{
+    //const registerdata=location.state
+    e.preventDefault();
+    try{
+      const response=await API.post("/api/users/login",logindata)
+      if(response.data.success===true){
+      alert("Login successful");
+      navigate("/dashboard",{state:response.data.user})
+      }
     }
-    console.log("Login data",logindata);
-    console.log("Register data",registerdata);
-     
-   
-  };
+    catch(error){
+      console.log(error)
+    }
+  }
     
     
    
@@ -58,7 +56,7 @@ function Login() {
                     Login
                 </h1>
 <label htmlFor="name" className="text-lg font-semibold">Name :</label>
-        <input type="name" id="name" placeholder="Enter your name" className="w-full border p-2 rounded mb-2" name="username"  
+        <input type="text" id="email" placeholder="Enter your email" className="w-full border p-2 rounded mb-2" name="email"  
           onChange={handlechange}
           required/>
         <br />

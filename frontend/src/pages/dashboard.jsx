@@ -23,7 +23,7 @@ function Dashboard() {
 
     return ( 
         <div>
-           <button onClick={setUserdata}>button</button>
+           <button>button</button>
 
            <button onClick={checkendpoint}>button</button>
         </div>

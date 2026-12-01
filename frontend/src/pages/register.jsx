@@ -13,20 +13,22 @@ function Register ()
     const{register,handleSubmit,formState:{errors}}=useForm({resolver: zodResolver(registerschema)
     })
 
-   const onSubmit1 = async(data)=>{
-        console.log(data);
+const onSubmit1 = async(data)=>{
+    console.log(data);
         
-try{
-const response=await API.post("/api/users/register",data);
-    if(response.data.success===true){
-        alert("register success")
-        navigate("/login")
-    }
+    try{
+        const response=await API.post("/api/users/register",data);
+            if(response.data.success===true){
+                alert("register success")
+                navigate("/",{
+                    state:data
+                })
+            }
         }
-        catch(error){
+    catch(error){
             console.log(error.response.data)
         }
-   }
+}
     return ( 
         <>
         <div className="flex justify-center min-h-screen items-center bg-gray-300">
