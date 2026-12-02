@@ -91,6 +91,7 @@ const loginUser = async (req, res) => {
 
         const token = jwt.sign({
             id:user._id,
+            role:"user"
     
     },
 process.env.JWT_SECRET,{
@@ -100,7 +101,7 @@ console.log(token)
         res.status(200).json({
             success: true,
             message: "Login Successful",
-            data:token,
+            token:token,
             user: {
                 id: user._id,
                 name: user.name,

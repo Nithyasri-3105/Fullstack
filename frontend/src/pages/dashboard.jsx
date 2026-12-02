@@ -23,7 +23,8 @@ function Dashboard() {
 
     return ( 
         <div>
-           <button>button</button>
+            <div>{userdata.name}</div>
+            <div>{userdata.password}</div>
 
            <button onClick={checkendpoint}>button</button>
         </div>

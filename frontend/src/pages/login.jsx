@@ -16,10 +16,7 @@ function Login() {
     const navigate=useNavigate();
 
 
-  function print() {
-    console.log("Printing inside print function");
-    console.log(logindata);
-  }
+  
   function handlechange(e){
     setLogindata({
       ...logindata,
@@ -32,14 +29,15 @@ function Login() {
     try{
       const response=await API.post("/api/users/login",logindata)
       if(response.data.success===true){
+          localStorage.setItem("token", response.data.token)
       alert("Login successful");
       navigate("/dashboard",{state:response.data.user})
       }
     }
     catch(error){
-      console.log(error)
+      console.log(error.response.data)
     }
-  }
+  };
     
     
    

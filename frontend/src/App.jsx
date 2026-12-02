@@ -14,6 +14,7 @@ import Admin from "./pages/Admin/adminlayout";
 import Adminsettings from "./pages/Admin/settings";
 import Userdetails from "./pages/Admin/userdetails";
 import Admindashboard from "./pages/Admin/dashboard";
+import Details from "./pages/Admin/userdetails";
 
 
 
@@ -48,7 +49,7 @@ function App() {
     <Route path="/admin" element={<Admin/>}>
        <Route path="dashboard" element={<Admindashboard/>}></Route>
        <Route path="adminsettings" element={<Adminsettings/>}></Route>
-       <Route path="userdetails" element={<Userdetails/>}></Route>
+       <Route path="userdetails" element={<Details/>}></Route>
 
 
     </Route>
