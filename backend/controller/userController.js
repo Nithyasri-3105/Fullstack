@@ -101,7 +101,7 @@ const loginUser = async (req, res) => {
         console.log(error);
         res.status(500).json({
             success: false,
-            message: "Login Failed"
+            message: "Login failed"
         });
     }
 }
