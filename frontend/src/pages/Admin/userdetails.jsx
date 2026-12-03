@@ -27,26 +27,26 @@ function Details() {
       }, []);
     
       return (
-        <div className="bg-amber-200 h-screen w-full">
+        <div >
           <h1>Admin Dashboard</h1>
-          <table className="bg-white border-amber-500 m-5 border-2 w-[70%] ">
-            <thead className="border-b-2 bg-gray-200">
+          <table >
+            <thead >
                 <tr>
-              <th className="border-r-2 p-2">S.no</th>
-              <th className="border-r-2 p-2">user id</th>
-              <th className="border-r-2 p-2">name</th>
-              <th className="border-r-2 p-2">email</th>
-              <th className=" p-2">age</th>
+              <th >S.no</th>
+              <th >user id</th>
+              <th >name</th>
+              <th >email</th>
+              <th >age</th>
               </tr>
             </thead>
             <tbody>
               {userdata.map((user, index) => (
-                <tr key={user._id} className="border-b-2">
-                  <td className="border-r-2 pl-3 p-1">{index + 1}</td>
-                  <td className="border-r-2 pl-3 p-1">{user._id}</td>
-                  <td className="border-r-2 pl-3 p-1">{user.name}</td>
-                  <td className="border-r-2 pl-3 p-1">{user.email}</td>
-                  <td className="border-r-2 pl-3 p-1">{user.age}</td>
+                <tr key={user._id} >
+                  <td >{index + 1}</td>
+                  <td >{user._id}</td>
+                  <td >{user.name}</td>
+                  <td >{user.email}</td>
+                  <td >{user.age}</td>
                 </tr>
               ))}
             </tbody>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate,useLocation } from "react-router-dom";
 import API from "../components/api";
-
+import { jwtDecode } from "jwt-decode";
 
 
 
@@ -27,11 +27,20 @@ function Login() {
     //const registerdata=location.state
     e.preventDefault();
     try{
-      const response=await API.post("/api/users/login",logindata)
+      const response=await API.post("/api/auth/login",logindata)
       if(response.data.success===true){
           localStorage.setItem("token", response.data.token)
-      alert("Login successful");
+          const decode=jwtDecode(response.data.token)
+
+          console.log(decode)
+          if(decode.role==="admin"){
+            alert("Login successful");
+      navigate("/admin/dashboard",{state:response.data.user})
+          }
+      else{
+        alert("Login successful");
       navigate("/dashboard",{state:response.data.user})
+      }
       }
     }
     catch(error){
