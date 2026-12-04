@@ -10,23 +10,38 @@ function Dashboard() {
         //console.log(userdata);
     //}
     
-    useEffect(()=>{
-        setUserdata(location.state);
-        console.log(userdata);
-    },)
+     useEffect(() => {
+        const getdata = async () => {
+            try {
+                const token = localStorage.getItem("token");
 
-    const checkendpoint=async()=>{
-        const response=await API.get("/api/get");
-        console.log(response.data);
-    }
-    
+                const response = await API.get("/api/users/getuserbyId", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (response.data.success === true) {
+                    setUserdata(response.data.data);
+                }
+            }
+            catch (error) {
+                console.log(error.response.data);
+            }
+        };
+
+        getdata();
+    }, []);
 
     return ( 
-        <div>
-            <div>{userdata.name}</div>
-            <div>{userdata.password}</div>
+         <div>
+            <h2>User Details</h2>
 
-           <button onClick={checkendpoint}>button</button>
+            <p>Name: {userdata.name}</p>
+            <p>Email: {userdata.email}</p>
+            <p>Age: {userdata.age}</p>
+
+            <p>Role: {userdata.role}</p>
         </div>
      );
 }

@@ -11,7 +11,32 @@ const errormiddleware=require("./middleware/errorhandlingmiddleware")
 
 
 const app=express()
-app.use(cors())
+
+const allowedorigins=[
+    "http://localhost:5173"
+]
+
+const corsOptions={
+    origin:function(origin,callback){
+        if(!origin){
+            return callback(null,true);
+        }
+        if(allowedorigins.includes(origin)){
+            callback(null,true);
+        }
+        else{
+            return(new Error ("Not allowed by CORS"))
+        }
+    },
+    METHOD:["GET","POST","PUT","PATCH","DELETE"],
+    allowedHeader:["content-type","authorization"]
+}
+
+
+
+
+
+app.use(cors(corsOptions))
 app.use(express.json())
 app.use("/api/auth", authRoutes);
 
