@@ -1,59 +1,54 @@
-const express=require("express")
-const cors=require("cors")
-const connectDB = require("./config/db")
-const dotenv=require("dotenv")
-dotenv.config()
-connectDB()
 
-const authRoutes = require("./routes/authRoutes")
-const userRoutes = require("./routes/userRoutes")
-const errormiddleware=require("./middleware/errorhandlingmiddleware")
-const limiter = require("./middleware/ratelimitmiddleware")
+const dns = require("dns");
+dns.setServers(["8.8.8.8"]);
 
+const express = require("express");
+const cors = require("cors");
+const dotenv = require("dotenv");
 
-const app=express()
+dotenv.config();
 
-const allowedorigins=[
-    "http://localhost:5173"
-]
+const connectDB = require("./config/db");
 
-const corsOptions={
-    origin:function(origin,callback){
-        if(!origin){
-            return callback(null,true);
+const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+const errormiddleware = require("./middleware/errorhandlingmiddleware");
+const limiter = require("./middleware/ratelimitmiddleware");
+
+connectDB();
+
+const app = express();
+
+const allowedorigins = [
+    "http://localhost:5173",
+    "https://fullstack-one-zeta.vercel.app"
+];
+
+const corsOptions = {
+    origin: function(origin, callback) {
+        if (!origin) {
+            return callback(null, true);
         }
-        if(allowedorigins.includes(origin)){
-            callback(null,true);
-        }
-        else{
-            return(new Error ("Not allowed by CORS"))
+
+        if (allowedorigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            return callback(new Error("Not allowed by CORS"));
         }
     },
-    METHOD:["GET","POST","PUT","PATCH","DELETE"],
-    allowedHeader:["content-type","authorization"]
-}
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
 
+app.use(cors(corsOptions));
+app.use(express.json());
+app.use(limiter);
 
-
-
-
-app.use(cors(corsOptions))
-app.use(express.json())
-app.use(limiter)
-
-app.use("/api/auth",limiter, authRoutes);
-
-app.use("/api/users", limiter,userRoutes);
+app.use("/api/auth", limiter, authRoutes);
+app.use("/api/users", limiter, userRoutes);
 
 app.use(errormiddleware);
 
-//app.get("/api/get",(req,res)=>{
-    //res.status(200).json({
-      //  success:true,
-        //message:"ok success"
-    //})
-//})
-
-app.listen(5001,()=>{
-    console.log("Server is running on port 001")
-})
+app.listen(5001, () => {
+    console.log("Server is running on port 5001");
+});
