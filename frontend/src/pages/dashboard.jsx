@@ -1,16 +1,12 @@
+
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import API from "../components/api";
 
 function Dashboard() {
-    const location=useLocation();
-    const[userdata,setUserdata]=useState("");
-    //function displaydata(){
-      //  setUserdata(location.state)
-        //console.log(userdata);
-    //}
-    
-     useEffect(() => {
+    const [userdata, setUserdata] = useState("");
+
+    useEffect(() => {
         const getdata = async () => {
             try {
                 const token = localStorage.getItem("token");
@@ -26,24 +22,31 @@ function Dashboard() {
                 }
             }
             catch (error) {
-                console.log(error.response.data);
+                console.log(error.response?.data);
             }
         };
 
         getdata();
     }, []);
 
-    return ( 
-         <div>
+    return (
+        <div>
             <h2>User Details</h2>
 
             <p>Name: {userdata.name}</p>
             <p>Email: {userdata.email}</p>
             <p>Age: {userdata.age}</p>
-
             <p>Role: {userdata.role}</p>
+
+            <hr />
+
+            <Link to="/user/mytasks">
+                <button className="bg-blue-600 text-white p-2 rounded">
+                    My Tasks
+                </button>
+            </Link>
         </div>
-     );
+    );
 }
 
 export default Dashboard;

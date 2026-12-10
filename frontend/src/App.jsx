@@ -15,8 +15,9 @@ import Adminsettings from "./pages/Admin/settings";
 import Userdetails from "./pages/Admin/userdetails";
 import Admindashboard from "./pages/Admin/dashboard";
 import Details from "./pages/Admin/userdetails";
-
-
+import CreateTask from "./pages/Admin/createtask";
+import MyTasks from "./pages/mytasks";
+import AllTasks from "./pages/Admin/AllTasks";
 
 
 function App() {
@@ -46,8 +47,11 @@ function App() {
     <Route path="/dashboard" element={<Dashboard/>}></Route>
     <Route path="/settings" element={<Settings/>}></Route>
     <Route path="/register" element={<Register/>}></Route>
+    <Route path="/user/mytasks" element={<MyTasks />} />
     <Route path="/admin" element={<Admin/>}>
        <Route path="dashboard" element={<Admindashboard/>}></Route>
+       <Route path="createtask" element={<CreateTask />} />
+       <Route path="alltasks" element={<AllTasks />} />
        <Route path="adminsettings" element={<Adminsettings/>}></Route>
        <Route path="userdetails" element={<Details/>}></Route>
 

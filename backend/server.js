@@ -12,6 +12,7 @@ const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter = require("./middleware/ratelimitmiddleware");
 
@@ -21,6 +22,7 @@ const app = express();
 
 const allowedorigins = [
     "http://localhost:5173",
+     "http://localhost:5174",
     "https://fullstack-one-zeta.vercel.app"
 ];
 
@@ -46,7 +48,7 @@ app.use(limiter);
 
 app.use("/api/auth", limiter, authRoutes);
 app.use("/api/users", limiter, userRoutes);
-
+app.use("/api/tasks", limiter, taskRoutes);
 app.use(errormiddleware);
 
 app.listen(5001, () => {
