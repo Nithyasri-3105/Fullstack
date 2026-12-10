@@ -1,10 +1,9 @@
-
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import API from "../components/api";
 
-function Dashboard() {
-    const [userdata, setUserdata] = useState("");
+function UserDashboard() {
+    const [userdata, setUserdata] = useState({});
 
     useEffect(() => {
         const getdata = async () => {
@@ -22,7 +21,7 @@ function Dashboard() {
                 }
             }
             catch (error) {
-                console.log(error.response?.data);
+                console.log(error.response?.data || error.message);
             }
         };
 
@@ -30,23 +29,44 @@ function Dashboard() {
     }, []);
 
     return (
-        <div>
-            <h2>User Details</h2>
+        <div className="p-4">
+
+            <h2 className="text-2xl font-bold mb-4">
+                User Dashboard
+            </h2>
+
+            <h3 className="text-lg font-semibold">User Details</h3>
 
             <p>Name: {userdata.name}</p>
             <p>Email: {userdata.email}</p>
             <p>Age: {userdata.age}</p>
             <p>Role: {userdata.role}</p>
 
-            <hr />
+            <hr className="my-4" />
 
-            <Link to="/user/mytasks">
-                <button className="bg-blue-600 text-white p-2 rounded">
-                    My Tasks
-                </button>
-            </Link>
+            <div className="flex gap-3">
+
+                <Link to="/user/mytasks">
+                    <button className="bg-blue-600 text-white p-2 rounded">
+                        My Tasks
+                    </button>
+                </Link>
+
+                <Link to="/user/myprojects">
+                    <button className="bg-green-600 text-white p-2 rounded">
+                        My Projects
+                    </button>
+                </Link>
+
+            </div>
+
+            <hr className="my-4" />
+
+            {/* Nested pages will display here */}
+            <Outlet />
+
         </div>
     );
 }
 
-export default Dashboard;
+export default UserDashboard;

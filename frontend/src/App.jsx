@@ -1,6 +1,6 @@
 
-import { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+
 import Projects from "./pages/projects";
 import Tasks from "./pages/tasks";
 import Login from "./pages/login";
@@ -10,57 +10,61 @@ import Clients from "./pages/clients";
 import Calendar from "./pages/calendar";
 import Team from "./pages/team";
 import Register from "./pages/register";
+
+// Admin
 import Admin from "./pages/Admin/adminlayout";
 import Adminsettings from "./pages/Admin/settings";
-import Userdetails from "./pages/Admin/userdetails";
 import Admindashboard from "./pages/Admin/dashboard";
-import Details from "./pages/Admin/userdetails";
 import CreateTask from "./pages/Admin/createtask";
-import MyTasks from "./pages/mytasks";
 import AllTasks from "./pages/Admin/AllTasks";
+import CreateProject from "./pages/Admin/CreateProject";
+import AllProjects from "./pages/Admin/AllProjects";
+import Details from "./pages/Admin/userdetails";
 
+// User
+
+
+import UserDashboard from "./pages/dashboard";
+import MyTasks from "./pages/mytasks";
+import MyProjects from "./pages/MyProjects";
 
 function App() {
-  //const [email, setEmail] = useState("");
-  //const [password, setPassword] = useState("");
 
-  function print() {
-    console.log("Printing inside print function");
-    console.log(email, password);
-  }
+    return (
+        <BrowserRouter>
+            <Routes>
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Form submitted");
-    console.log(email, password);
-  };
+                {/* Common Routes */}
+                <Route path="/" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/tasks" element={<Tasks />} />
+                <Route path="/calendar" element={<Calendar />} />
+                <Route path="/clients" element={<Clients />} />
+                <Route path="/team" element={<Team />} />
+                <Route path="/settings" element={<Settings />} />
 
-  return (
-   <BrowserRouter>
-   <Routes>
-    <Route path="/projects" element={<Projects/>}></Route>
-    <Route path="/tasks" element={<Tasks/>}></Route>
-    <Route path="/" element={<Login/>}></Route>
-    <Route path="/calendar" element={<Calendar/>}/>
-    <Route path="/clients" element={<Clients/>}></Route>
-    <Route path="/team" element={<Team/>}></Route>
-    <Route path="/dashboard" element={<Dashboard/>}></Route>
-    <Route path="/settings" element={<Settings/>}></Route>
-    <Route path="/register" element={<Register/>}></Route>
-    <Route path="/user/mytasks" element={<MyTasks />} />
-    <Route path="/admin" element={<Admin/>}>
-       <Route path="dashboard" element={<Admindashboard/>}></Route>
-       <Route path="createtask" element={<CreateTask />} />
-       <Route path="alltasks" element={<AllTasks />} />
-       <Route path="adminsettings" element={<Adminsettings/>}></Route>
-       <Route path="userdetails" element={<Details/>}></Route>
+                {/* User Routes */}
+                <Route path="/user" element={<UserDashboard />}>
+                    <Route path="mytasks" element={<MyTasks />} />
+                    <Route path="myprojects" element={<MyProjects/>} />
+                </Route>
 
+                {/* Admin Routes */}
+                <Route path="/admin" element={<Admin />}>
+                    <Route path="dashboard" element={<Admindashboard />} />
+                    <Route path="createtask" element={<CreateTask />} />
+                    <Route path="alltasks" element={<AllTasks />} />
+                    <Route path="createproject" element={<CreateProject />} />
+                    <Route path="allprojects" element={<AllProjects />} />
+                    <Route path="userdetails" element={<Details />} />
+                    <Route path="adminsettings" element={<Adminsettings />} />
+                </Route>
 
-    </Route>
-   </Routes>
-   </BrowserRouter>
- 
-  );
+            </Routes>
+        </BrowserRouter>
+    );
 }
 
 export default App;

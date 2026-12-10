@@ -6,6 +6,8 @@ function Admin() {
             <nav>
                 <Link to={"/admin/dashboard"}>Dashboard</Link>
                 <Link to="/admin/createtask">Create Task</Link>
+                <Link to="/admin/createproject">Create Project</Link>
+                <Link to="/admin/allprojects">All Projects</Link>
                 <Link to="/admin/alltasks">All Tasks</Link>
                 <Link to={"/admin/userdetails"}>details</Link>
                 <Link to={"/admin/adminsettings"}>settings</Link>
