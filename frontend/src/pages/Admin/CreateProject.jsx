@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import Select from "react-select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import API from "../../components/api";
-import projectSchema from "../../components/FormSchema/projectSchema";
+import projectSchema from "../../components/FormSchema/projectschema";
 
 function CreateProject() {
 
