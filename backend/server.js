@@ -14,7 +14,7 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const taskRoutes = require("./routes/taskRoutes");
 const projectRoutes = require("./routes/projectRoutes");
-const teamRoutes = require("./routes/teamroutes");
+const teamRoutes = require("./routes/teamRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter = require("./middleware/ratelimitmiddleware");
 
@@ -33,7 +33,6 @@ const corsOptions = {
         if (!origin) {
             return callback(null, true);
         }
-
         if (allowedorigins.includes(origin)) {
             callback(null, true);
         } else {
