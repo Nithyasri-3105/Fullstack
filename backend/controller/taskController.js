@@ -1,91 +1,98 @@
 
 const Task = require("../models/taskModel");
 const User = require("../models/user")
+const Project = require("../models/projectModel");
 // ADD TASK
+
 const addTask = async (req, res) => {
     try {
         const {
             title,
             description,
+            project,
             assignedTo,
             priority,
             dueDate
         } = req.body;
 
-        const user = await User.findOne({
-    name: assignedTo.trim()
-});
+        const projectData = await Project.findById(project)
+            .populate("team");
 
-        if (!user) {
+        if (!projectData) {
             return res.status(404).json({
                 success: false,
-                message: "User not found"
+                message: "Project not found"
+            });
+        }
+
+        const team = await require("../models/teamModel").findById(
+            projectData.team._id
+        );
+
+        if (!team) {
+            return res.status(404).json({
+                success: false,
+                message: "Team not found"
+            });
+        }
+
+        const memberExists = team.teamMembers.some(
+            (member) => member.toString() === assignedTo
+        );
+
+        if (!memberExists) {
+            return res.status(400).json({
+                success: false,
+                message: "User is not a member of this project team"
             });
         }
 
         const task = await Task.create({
             title,
             description,
-            assignedTo: user._id,
-            createdBy: req.user.id,
+            project,
+            assignedTo,
             priority,
-            dueDate
+            dueDate,
+            createdBy: req.user.id
         });
 
         res.status(201).json({
             success: true,
-            message: "Task added successfully",
-            task
+            message: "Task created successfully",
+            data: task
         });
-    }
-    catch (error) {
-        res.status(400).json({
+
+    } catch (error) {
+        res.status(500).json({
             success: false,
             message: error.message
         });
     }
 };
+
 
 // GET ALL TASKS
 const getAllTasks = async (req, res) => {
     try {
-        const taskdata = await Task.find();
+        const tasks = await Task.find()
+            .populate("assignedTo", "name email")
+            .populate("createdBy", "name email")
+            .populate("project", "projectName");
 
         res.status(200).json({
             success: true,
-            message: "All tasks fetched successfully",
-            data: taskdata
+            message: "Tasks fetched successfully",
+            data: tasks
         });
-    }
-    catch (error) {
+
+    } catch (error) {
         res.status(500).json({
             success: false,
             message: error.message
         });
     }
 };
-
-// GET MY TASKS
-const getMyTasks = async (req, res) => {
-    try {
-        const taskdata = await Task.find({
-            assignedTo: req.user.id
-        });
-
-        res.status(200).json({
-            success: true,
-            message: "My tasks fetched successfully",
-            data: taskdata
-        });
-    }
-    catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-};
-
 // UPDATE TASK STATUS
 
 const updateTaskStatus = async (req, res) => {
@@ -124,6 +131,29 @@ const updateTaskStatus = async (req, res) => {
         });
     }
 };
+
+const getMyTasks = async (req, res) => {
+    try {
+        const tasks = await Task.find({
+            assignedTo: req.user.id
+        })
+        .populate("assignedTo", "name email")
+        .populate("project", "projectName");
+
+        res.status(200).json({
+            success: true,
+            message: "My tasks fetched successfully",
+            data: tasks
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
 
 module.exports = {
     addTask,

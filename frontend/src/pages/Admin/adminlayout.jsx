@@ -9,6 +9,8 @@ function Admin() {
                 <Link to="/admin/createproject">Create Project</Link>
                 <Link to="/admin/allprojects">All Projects</Link>
                 <Link to="/admin/alltasks">All Tasks</Link>
+                <Link to="/admin/createteam">Create Team</Link>
+<Link to="/admin/allteams">View Teams</Link>
                 <Link to={"/admin/userdetails"}>details</Link>
                 <Link to={"/admin/adminsettings"}>settings</Link>
             </nav>

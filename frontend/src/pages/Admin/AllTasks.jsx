@@ -52,7 +52,7 @@ function AllTasks() {
                                 <td className="border p-2">{task.title}</td>
                                 <td className="border p-2">{task.description}</td>
                                 <td className="border p-2">
-                                    {task.assignedTo?.name || task.assignedTo}
+                                    {task.assignedTo?.name || "N/A"}
                                 </td>
                                 <td className="border p-2">{task.priority}</td>
                                 <td className="border p-2">

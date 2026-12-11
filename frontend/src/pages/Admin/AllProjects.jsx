@@ -5,37 +5,45 @@ import API from "../../components/api";
 function AllProjects() {
 
     const [projects, setProjects] = useState([]);
+    const [teams, setTeams] = useState([]);
     const [editId, setEditId] = useState(null);
 
     const [editData, setEditData] = useState({
         projectName: "",
         description: "",
-        teamLeader: "",
-        teamMembers: []
+        team: ""
     });
 
-    // Get all projects
+    // Get all projects and teams
     useEffect(() => {
-        const getProjects = async () => {
+        const getData = async () => {
             try {
                 const token = localStorage.getItem("token");
 
-                const response = await API.get("/api/projects/all", {
+                const projectResponse = await API.get("/api/projects/all", {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 });
 
-                if (response.data.success) {
-                    setProjects(response.data.data);
+                const teamResponse = await API.get("/api/teams/all", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (projectResponse.data.success) {
+                    setProjects(projectResponse.data.data);
                 }
-            }
-            catch (error) {
+
+                setTeams(teamResponse.data);
+
+            } catch (error) {
                 console.log(error.response?.data || error.message);
             }
         };
 
-        getProjects();
+        getData();
     }, []);
 
     // Edit project
@@ -45,10 +53,7 @@ function AllProjects() {
         setEditData({
             projectName: project.projectName,
             description: project.description,
-            teamLeader: project.teamLeader?._id || "",
-            teamMembers: project.teamMembers?.map(
-                (member) => member._id
-            ) || []
+            team: project.team?._id || ""
         });
     };
 
@@ -57,17 +62,20 @@ function AllProjects() {
         try {
             const token = localStorage.getItem("token");
 
-            const response = await API.put("/api/projects/update", {
-                id: editId,
-                projectName: editData.projectName,
-                description: editData.description,
-                teamLeader: editData.teamLeader,
-                teamMembers: editData.teamMembers
-            }, {
-                headers: {
-                    Authorization: `Bearer ${token}`
+            const response = await API.put(
+                "/api/projects/update",
+                {
+                    id: editId,
+                    projectName: editData.projectName,
+                    description: editData.description,
+                    team: editData.team
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            });
+            );
 
             if (response.data.success) {
                 alert("Project updated successfully");
@@ -82,8 +90,8 @@ function AllProjects() {
 
                 setProjects(result.data.data);
             }
-        }
-        catch (error) {
+
+        } catch (error) {
             console.log(error.response?.data || error.message);
             alert(error.response?.data?.message || "Project update failed");
         }
@@ -101,12 +109,15 @@ function AllProjects() {
         try {
             const token = localStorage.getItem("token");
 
-            const response = await API.delete("/api/projects/delete", {
-                data: { id },
-                headers: {
-                    Authorization: `Bearer ${token}`
+            const response = await API.delete(
+                "/api/projects/delete",
+                {
+                    data: { id },
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            });
+            );
 
             if (response.data.success) {
                 alert("Project deleted successfully");
@@ -115,8 +126,8 @@ function AllProjects() {
                     previous.filter((project) => project._id !== id)
                 );
             }
-        }
-        catch (error) {
+
+        } catch (error) {
             console.log(error.response?.data || error.message);
             alert(error.response?.data?.message || "Project deletion failed");
         }
@@ -135,8 +146,10 @@ function AllProjects() {
                     <tr className="bg-gray-200">
                         <th className="border p-2">Project Name</th>
                         <th className="border p-2">Description</th>
+                        <th className="border p-2">Team Name</th>
                         <th className="border p-2">Team Leader</th>
                         <th className="border p-2">Team Members</th>
+                        <th className="border p-2">Status</th>
                         <th className="border p-2">Actions</th>
                     </tr>
                 </thead>
@@ -156,15 +169,21 @@ function AllProjects() {
                             </td>
 
                             <td className="border p-2">
-                                {project.teamLeader?.name || "N/A"}
+                                {project.team?.teamName || "N/A"}
                             </td>
 
                             <td className="border p-2">
-                                {project.teamMembers
+                                {project.team?.teamLeader?.name || "N/A"}
+                            </td>
+
+                            <td className="border p-2">
+                                {project.team?.teamMembers
                                     ?.map((member) => member.name)
                                     .join(", ")}
                             </td>
-
+<td className="border p-2">
+    {project.status || "Pending"}
+</td>
                             <td className="border p-2 text-center">
 
                                 <button
@@ -189,7 +208,7 @@ function AllProjects() {
 
                     {projects.length === 0 && (
                         <tr>
-                            <td colSpan="5" className="border p-3 text-center">
+                            <td colSpan="6" className="border p-3 text-center">
                                 No projects found
                             </td>
                         </tr>
@@ -233,6 +252,27 @@ function AllProjects() {
                         }
                         className="w-full border p-2 rounded mb-3"
                     />
+
+                    <label>Select Team</label>
+
+                    <select
+                        value={editData.team}
+                        onChange={(e) =>
+                            setEditData({
+                                ...editData,
+                                team: e.target.value
+                            })
+                        }
+                        className="w-full border p-2 rounded mb-3"
+                    >
+                        <option value="">Select Team</option>
+
+                        {teams.map((team) => (
+                            <option key={team._id} value={team._id}>
+                                {team.teamName}
+                            </option>
+                        ))}
+                    </select>
 
                     <button
                         onClick={handleUpdate}

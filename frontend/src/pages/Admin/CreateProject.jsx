@@ -1,56 +1,51 @@
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import Select from "react-select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import API from "../../components/api";
 import projectSchema from "../../components/FormSchema/projectschema";
 
 function CreateProject() {
 
-    const [users, setUsers] = useState([]);
+    const [teams, setTeams] = useState([]);
 
     const {
         register,
         handleSubmit,
         reset,
-        setValue,
         formState: { errors }
     } = useForm({
         resolver: zodResolver(projectSchema),
         defaultValues: {
             projectName: "",
             description: "",
-            teamLeader: "",
-            teamMembers: []
+            team: ""
         }
     });
 
-    // Fetch all users
+    // Fetch all teams
     useEffect(() => {
-        const getUsers = async () => {
+        const getTeams = async () => {
             try {
                 const token = localStorage.getItem("token");
 
-                const response = await API.get("/api/users/getusers", {
+                const response = await API.get("/api/teams/all", {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 });
 
-                if (response.data.success) {
-                    setUsers(response.data.data);
-                }
+                setTeams(response.data);
 
             } catch (error) {
                 console.log(error.response?.data || error.message);
             }
         };
 
-        getUsers();
+        getTeams();
     }, []);
 
-    // Add Project
+    // Create Project
     const onSubmit = async (data) => {
         try {
             const token = localStorage.getItem("token");
@@ -106,45 +101,23 @@ function CreateProject() {
                     {errors.description?.message}
                 </p>
 
-                <label>Team Leader</label>
+                <label>Select Team</label>
                 <select
-                    {...register("teamLeader")}
-                    className="w-full border p-2 rounded mb-1"
+                    {...register("team")}
+                    className="w-full border p-2 rounded mb-3"
                 >
-                    <option value="">Select Team Leader</option>
+                    <option value="">Select Team</option>
 
-                    {users.map((user) => (
-                        <option key={user._id} value={user._id}>
-                            {user.name}
+                    {teams.map((team) => (
+                        <option key={team._id} value={team._id}>
+                            {team.teamName}
                         </option>
                     ))}
                 </select>
+
                 <p className="text-red-500 mb-3">
-                    {errors.teamLeader?.message}
+                    {errors.team?.message}
                 </p>
-
-               <label>Team Members</label>
-
-<Select
-    isMulti
-    options={users.map((user) => ({
-        value: user._id,
-        label: user.name
-    }))}
-    onChange={(selected) => {
-        setValue(
-            "teamMembers",
-            selected.map((item) => item.value),
-            { shouldValidate: true }
-        );
-    }}
-    placeholder="Select Team Members..."
-    className="mb-3"
-/>
-
-<p className="text-red-500 mb-3">
-    {errors.teamMembers?.message}
-</p>
 
                 <button
                     type="submit"

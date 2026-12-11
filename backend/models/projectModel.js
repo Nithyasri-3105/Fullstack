@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const projectSchema = new mongoose.Schema({
@@ -6,29 +5,25 @@ const projectSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-
     description: {
         type: String,
         required: true
     },
-
-    teamLeader: {
+    team: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+        ref: "Team",
         required: true
     },
-
-    teamMembers: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
-    }],
-
     createdBy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
         required: true
-    }
-
-}, { timestamps: true });
+    },
+    status: {
+    type: String,
+    enum: ["Pending", "In Progress", "Completed"],
+    default: "Pending"
+}
+});
 
 module.exports = mongoose.model("Project", projectSchema);

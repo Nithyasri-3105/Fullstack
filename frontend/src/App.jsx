@@ -20,6 +20,9 @@ import AllTasks from "./pages/Admin/AllTasks";
 import CreateProject from "./pages/Admin/CreateProject";
 import AllProjects from "./pages/Admin/AllProjects";
 import Details from "./pages/Admin/userdetails";
+import CreateTeam from "./pages/Admin/CreateTeam";
+import AllTeams from "./pages/Admin/AllTeams";
+
 
 // User
 
@@ -58,7 +61,9 @@ function App() {
                     <Route path="alltasks" element={<AllTasks />} />
                     <Route path="createproject" element={<CreateProject />} />
                     <Route path="allprojects" element={<AllProjects />} />
+                    <Route path="createteam" element={<CreateTeam />} />
                     <Route path="userdetails" element={<Details />} />
+                    <Route path="allteams" element={<AllTeams />} />
                     <Route path="adminsettings" element={<Adminsettings />} />
                 </Route>
 
